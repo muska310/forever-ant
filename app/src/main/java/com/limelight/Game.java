@@ -1111,6 +1111,75 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
     }
 
     //显示隐藏虚拟特殊按键
+    // >>> PaladinFold: lower-screen controller (see paladin-fold README)
+    private com.limelight.paladin.android.PaladinHost paladinHost;
+
+    private com.limelight.paladin.android.PaladinHost paladinHost() {
+        if (paladinHost == null) {
+            paladinHost = new com.limelight.paladin.android.PaladinHost(this, new com.limelight.paladin.core.InputSink() {
+                @Override
+                public void key(int androidKeyCode, boolean down) {
+                    if (connected) Game.this.keyboardEvent(down, (short) androidKeyCode);
+                }
+
+                @Override
+                public void mouseButton(int button, boolean down) {
+                    if (!connected) return;
+                    switch (button) {
+                        case com.limelight.paladin.core.InputSink.MOUSE_LEFT:
+                            Game.this.mouseButtonEvent(EvdevListener.BUTTON_LEFT, down);
+                            break;
+                        case com.limelight.paladin.core.InputSink.MOUSE_RIGHT:
+                            Game.this.mouseButtonEvent(EvdevListener.BUTTON_RIGHT, down);
+                            break;
+                        case com.limelight.paladin.core.InputSink.MOUSE_MIDDLE:
+                            Game.this.mouseButtonEvent(EvdevListener.BUTTON_MIDDLE, down);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+                @Override
+                public void mouseMove(int dx, int dy) {
+                    if (connected) Game.this.mouseMove(dx, dy);
+                }
+
+                @Override
+                public void scroll(int notches) {
+                    if (connected) Game.this.mouseVScroll((byte) Math.max(-127, Math.min(127, notches)));
+                }
+
+                @Override
+                public void text(String s) {
+                    if (connected) Game.this.enqueueCommitText(s);
+                }
+            });
+        }
+        return paladinHost;
+    }
+
+    public void togglePaladinPad() {
+        if (paladinHost != null && paladinHost.isShowing()) {
+            paladinHost.hide();
+            return;
+        }
+        if (!connected || !(rootView instanceof FrameLayout)) {
+            Toast.makeText(this, "Paladin controller: start a stream first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // The stock on-screen controls would sit on top of / under the pad.
+        if (virtualController != null) virtualController.hide();
+        if (keyBoardController != null) keyBoardController.hide();
+        if (keyBoardLayoutController != null) keyBoardLayoutController.hide();
+        paladinHost().show((FrameLayout) rootView, streamContainer);
+    }
+
+    private void hidePaladinPad() {
+        if (paladinHost != null) paladinHost.hide();
+    }
+    // <<< PaladinFold
+
     public void toggleKeyboardController(){
         if (keyBoardController==null) {
             initKeyboardController();
@@ -1186,6 +1255,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
+        if (paladinHost != null) paladinHost.onConfigurationChanged(); // PaladinFold
         super.onConfigurationChanged(newConfig);
 
         // Set requested orientation for possible new screen size
@@ -1744,6 +1814,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     @Override
     protected void onPause() {
+        if (paladinHost != null) paladinHost.releaseAll(); // PaladinFold
         if (isFinishing()) {
             // Stop any further input device notifications before we lose focus (and pointer capture)
             if (controllerHandler != null) {
@@ -1759,6 +1830,7 @@ public class Game extends AppCompatActivity implements SurfaceHolder.Callback,
 
     @Override
     protected void onStop() {
+        hidePaladinPad(); // PaladinFold
         super.onStop();
 
         SpinnerDialog.closeDialogs(this);

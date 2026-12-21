@@ -1,0 +1,172 @@
+{
+	"data": [
+		{
+			"id": "jump",
+			"name": "Jump",
+			"keys": [
+				"VK_SPACE"
+			]
+		},
+		{
+			"id": "target",
+			"name": "Target",
+			"keys": [
+				"VK_TAB"
+			]
+		},
+		{
+			"id": "autorun",
+			"name": "Autorun",
+			"keys": [
+				"VK_NUMLOCK"
+			]
+		},
+		{
+			"id": "bags",
+			"name": "Bags",
+			"keys": [
+				"VK_B"
+			]
+		},
+		{
+			"id": "map",
+			"name": "Map",
+			"keys": [
+				"VK_M"
+			]
+		},
+		{
+			"id": "chat",
+			"name": "Chat",
+			"keys": [
+				"VK_RETURN"
+			]
+		},
+		{
+			"id": "escape",
+			"name": "Esc",
+			"keys": [
+				"VK_ESCAPE"
+			]
+		},
+		{
+			"id": "interact",
+			"name": "Interact",
+			"keys": [
+				"VK_F"
+			]
+		},
+		{
+			"id": "mount",
+			"name": "Mount",
+			"keys": [
+				"VK_H"
+			]
+		},
+		{
+			"id": "character",
+			"name": "Character",
+			"keys": [
+				"VK_C"
+			]
+		},
+		{
+			"id": "quest",
+			"name": "Quest log",
+			"keys": [
+				"VK_L"
+			]
+		},
+		{
+			"id": "spellbook",
+			"name": "Spellbook",
+			"keys": [
+				"VK_P"
+			]
+		},
+		{
+			"id": "slot1",
+			"name": "Slot 1",
+			"keys": [
+				"VK_1"
+			]
+		},
+		{
+			"id": "slot2",
+			"name": "Slot 2",
+			"keys": [
+				"VK_2"
+			]
+		},
+		{
+			"id": "slot3",
+			"name": "Slot 3",
+			"keys": [
+				"VK_3"
+			]
+		},
+		{
+			"id": "slot4",
+			"name": "Slot 4",
+			"keys": [
+				"VK_4"
+			]
+		},
+		{
+			"id": "slot5",
+			"name": "Slot 5",
+			"keys": [
+				"VK_5"
+			]
+		},
+		{
+			"id": "slot6",
+			"name": "Slot 6",
+			"keys": [
+				"VK_6"
+			]
+		},
+		{
+			"id": "slot7",
+			"name": "Slot 7",
+			"keys": [
+				"VK_7"
+			]
+		},
+		{
+			"id": "slot8",
+			"name": "Slot 8",
+			"keys": [
+				"VK_8"
+			]
+		},
+		{
+			"id": "slot9",
+			"name": "Slot 9",
+			"keys": [
+				"VK_9"
+			]
+		},
+		{
+			"id": "slot10",
+			"name": "Slot 10",
+			"keys": [
+				"VK_0"
+			]
+		},
+		{
+			"id": "slot11",
+			"name": "Slot 11",
+			"keys": [
+				"0xBD"
+			]
+		},
+		{
+			"id": "slot12",
+			"name": "Slot 12",
+			"keys": [
+				"0xBB"
+			]
+		}
+	]
+}

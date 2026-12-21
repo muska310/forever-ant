@@ -1,84 +1,82 @@
-# Artemis Android
+# Forever Ant
 
-Previously named Moonlight Noir
+Play World of Warcraft streamed from your own PC to an Android phone, with a touch controller
+made for it. It's built for the Galaxy Z Fold (game on the top half, controller on the bottom),
+and it works on other phones too.
 
-An open source client for [Apollo](https://github.com/ClassicOldSong/Apollo)/[Sunshine](https://github.com/LizardByte/Sunshine).
+Forever Ant is [Artemis](https://github.com/ClassicOldSong/moonlight-android) (a Moonlight
+streaming app) plus an added controller. The streaming itself is unchanged.
 
-Artemis Android will allow you to stream your collection of games from your Windows PC to your Android device,
-whether in your own home or over the internet.
+![Controller preview](paladin-kit/docs/img/preview-ret.png)
 
-Artemis is currently the best fork of Moonlight with loads of optimizations for office usage.
+## What you get
 
-A more seamless experience with virtual display will be Artemis paired with [Apollo](https://github.com/ClassicOldSong/Apollo).
+- **Touch controller:** ability buttons on pages you swap between, a WASD joystick, a LOOK pad
+  (drag to turn the camera, two-finger pinch to zoom), and buttons for Jump, Target, Map and more.
+- **In-app editor:** hold the faint ✎ in the controller's top-right corner. You can move, resize,
+  add or delete buttons and remap their keys (Ctrl/Shift/Alt + any key), labels and icons.
+- **Chat box:** the Chat button opens the phone keyboard, and Send types your message into WoW chat.
+- **Upright or sideways:** the controller sits in the space below the game.
 
-# Features
+One tap is always one key press. There are no macros, timers or automation.
 
-If you switch back to the main stream version, you'll be missing the following awesome features which are very unlikely to be added there:
+## What you need
 
-1. Custom virtual buttons with import and export support.
-2. [Custom resolutions](https://github.com/moonlight-stream/moonlight-android/pull/1349).
-3. Custom bitrates.
-4. [Multiple mouse mode switching](https://github.com/moonlight-stream/moonlight-android/pull/1304) (normal mouse, [multi-touch](https://github.com/moonlight-stream/moonlight-android/pull/1364), touchpad, disabled, local cursor mode).
-5. Optimized virtual gamepad skins and free joystick.
-6. External monitor mode.
-7. Joycon D-pad support.
-8. Simplified performance information display.
-9. [Game back menu](https://github.com/moonlight-stream/moonlight-android/pull/1171).
-10. Custom shortcut commands.
-11. Easy soft keyboard switching.
-12. Portrait mode.
-13. Display on top mode, useful for foldable phones.
-14. [Virtual touchpad space and sensitivity adjustment](https://github.com/moonlight-stream/moonlight-android/issues/1348#issuecomment-2236344729) for playing right-click view games, such as Warcraft.
-15. Force use device's own vibration motor (in case your gamepad's vibration is not effective).
-16. Gamepad debugging page to view gamepad vibration and gyroscope information, as well as Android kernel version information.
-17. Trackpad tap/scrolling support
-18. Natural track pad mode with touch screen
-19. Non-QWERTY keyboard layout support
-20. Quick Meta key with physical BACK button
-21. Frame rate lock fix for some devices
-22. Video scale mode: Fit/Fill/Stretch
-23. View pan/zoom support
-24. Rotate screen in-game
-25. Add option to quit app directly
-26. Samsung DeX scrolling support
-27. Proper click/scroll/right-click for trackpad on generic Android tablet when using local cursor
-28. Virtual Display integration with [Apollo](https://github.com/ClassicOldSong/Apollo)
-29. Server Command integration with [Apollo](https://github.com/ClassicOldSong/Apollo)
-30. Clipboard sync (requires Apollo)
-31. SBS 3D for external Displays (Using AI MiDaS v2 Lite)
+- A Windows PC that runs WoW, with **[Apollo](https://github.com/ClassicOldSong/Apollo/releases)**
+  installed (it's free; it sends the game to your phone).
+- An Android phone (Android 5 or newer; arm64, which is any modern phone).
+- Your phone and PC on the same home network. A wired (Ethernet) PC gives the smoothest stream.
 
-# Disclaimer
+## Install
 
-This is the `go away` version of Moonlight Android.
+1. **On the PC:** install Apollo, then open https://localhost:47990 and create a username and password.
+2. **On the phone:** download `ForeverAnt.apk` from the
+   [latest release](../../releases/latest) and open it. Android will ask you to allow installs
+   from your browser or file app; allow it.
+3. Open **Forever Ant**. Your PC should appear; tap it. It shows a PIN: type that PIN on the
+   PC at https://localhost:47990 (the **PIN** page).
+4. Recommended settings (⚙ in Forever Ant): 1920x1080, 60 FPS, HEVC/H.265, about 20 Mbps,
+   **Video Scale Mode: Fit**, **Display in Top Center: on**.
+5. Tap your PC, then **Desktop** (or a game you added in Apollo). Once the stream is up, open the
+   menu (the floating button) and choose **Advanced Menu > Paladin controller**.
 
-I got kicked from Moonlight and Sunshine's Discord server literally for helping people out.
+### Start WoW with one tap (optional)
 
-This is what I got for finding a bug, opened an issue, getting no response, troubleshoot myself, fixed the issue myself, shared it by PR to the main repo hoping my efforts can help someone else during the maintainance gap.
+In Apollo's web page (https://localhost:47990 → **Applications** → **Add New**), add an app with
+the command:
 
-Yes, I'm going away. Fixes and improvements on this fork are not necessarily be merged to the main repo either. I have also started [a fork of Sunshine called Apollo](https://github.com/ClassicOldSong/Apollo) and will add useful features that will never get merged by the main repo shortly. [Apollo](https://github.com/ClassicOldSong/Apollo) and [Moonlight Noir](https://github.com/ClassicOldSong/moonlight-android) will no longer be compatible with OG Sunshine and OG Moonlight eventually, but they'll work even better with much more carefully designed features.
+```
+"C:\Program Files (x86)\Battle.net\Battle.net.exe" --exec="launch WoW"
+```
 
-The main repo had stayed silent for 5 months, with nobody actually responding to issues, and people are getting totally no help besides the limited FAQ in their Discord server. I tried to answer issues and questions, solve problems within my ablilty but I got kicked out just for helping others.
+Use `WoW` for retail, `WoWC` for Classic or `WoWF` for the Forever version (capitals matter).
+Battle.net must be signed in. In Forever Ant, long-press the app and choose
+**Create shortcut** to get a home-screen button.
 
-**PRs for feature improvements are welcomed here unlike the main repo, your ideas are more likely to be appreciated and your efforts are actually being respected. We welcome people who can and willing to share their efforts, helping yourselves and other people in need.**
+## Your keybinds
 
-**Update**: They have contacted me and apologized for this incident, but the fact it **happened** still motivated me to start my own fork.
+The starter layout sends ordinary keys (1-9, 0, -, Ctrl+1 and so on). Either bind those in WoW, or
+open the editor and change each button to whatever your bars already use. A blank layout is in
+[`paladin-kit/layouts`](paladin-kit/layouts).
 
-## Downloads
-* [Download APK directly](https://github.com/ClassicOldSong/moonlight-android/releases)
-* [Use Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.limelight.noir%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FClassicOldSong%2Fmoonlight-android%22%2C%22author%22%3A%22ClassicOldSong%22%2C%22name%22%3A%22Artemis%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22nonRoot%5C%22%2C%5C%22matchGroutToUse%5C%22%3A%5C%22%241%5C%22%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22v(.%2B)%5C%22%7D%22%7D) (recommended)
+## Updating
 
-## Building
-* Install Android Studio and the Android NDK
-* Run ‘git submodule update --init --recursive’ from within moonlight-android/
-* In moonlight-android/, create a file called ‘local.properties’. Add an ‘ndk.dir=’ property to the local.properties file and set it equal to your NDK directory.
-* Build the APK using Android Studio or gradle
+Install the new APK over the old one; your settings and layout are kept.
 
-## Authors
+## For developers
 
-* [Cameron Gutman](https://github.com/cgutman)  
-* [Diego Waxemberg](https://github.com/dwaxemberg)  
-* [Aaron Neyer](https://github.com/Aaronneyer)  
-* [Andrew Hennessy](https://github.com/yetanothername)
+- The controller's source lives in [`paladin-kit/`](paladin-kit/) (`overlay/` is the source of
+  truth; `tools/install_overlay.py` copies it into the app). See
+  [`paladin-kit/README.md`](paladin-kit/README.md), `ARCHITECTURE.md` and `TESTING.md`.
+- Build: JDK 17, Android SDK 36, NDK 27.0.12077973, then `gradlew assembleNonRoot_gameDebug`.
+  Use the `arm64-v8a` APK.
+- Original Artemis README: [README-artemis.md](README-artemis.md).
 
-Moonlight is the work of students at [Case Western](http://case.edu) and was
-started as a project at [MHacks](http://mhacks.org).
+## Credits and license
+
+Built on [Artemis](https://github.com/ClassicOldSong/moonlight-android) by ClassicOldSong, which
+is based on [Moonlight](https://github.com/moonlight-stream/moonlight-android). Licensed under
+the **GPL-3.0** (see [LICENSE.txt](LICENSE.txt)); all changes are published here.
+
+Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of
+Blizzard Entertainment, Inc. No game art is included.

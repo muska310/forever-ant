@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "template.blank",
+  "name": "Blank",
+  "game": "",
+  "aspect": 1.8,
+  "theme": "classic-red-gold",
+  "settings": {
+    "haptics": true,
+    "controllerArea": {
+      "mode": "auto",
+      "fraction": 0.5
+    }
+  },
+  "sharedElements": [
+    {
+      "id": "move",
+      "type": "joystick",
+      "keys": {
+        "up": "W",
+        "down": "S",
+        "left": "A",
+        "right": "D"
+      },
+      "x": 0.04,
+      "y": 0.3,
+      "w": 0.3333,
+      "h": 0.6
+    },
+    {
+      "id": "look",
+      "type": "trackpad",
+      "label": "LOOK",
+      "dragButton": "RIGHT",
+      "x": 0.62,
+      "y": 0.3,
+      "w": 0.34,
+      "h": 0.6
+    }
+  ],
+  "pages": [
+    {
+      "id": "main",
+      "label": "Main",
+      "elements": []
+    }
+  ]
+}

@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "id": "template.paladin",
+  "name": "Paladin (Ret / Prot / Utility)",
+  "game": "World of Warcraft",
+  "aspect": 1.8,
+  "theme": "classic-red-gold",
+  "settings": {
+    "haptics": true,
+    "controllerArea": {
+      "mode": "auto",
+      "fraction": 0.5
+    }
+  },
+  "sharedElements": [
+    {
+      "id": "tab-ret",
+      "type": "page_switch",
+      "label": "I · Ret",
+      "target": "ret",
+      "x": 0.02,
+      "y": 0.015,
+      "w": 0.17,
+      "h": 0.09
+    },
+    {
+      "id": "tab-prot",
+      "type": "page_switch",
+      "label": "II · Prot",
+      "target": "prot",
+      "x": 0.2,
+      "y": 0.015,
+      "w": 0.17,
+      "h": 0.09
+    },
+    {
+      "id": "tab-utility",
+      "type": "page_switch",
+      "label": "III · Utility",
+      "target": "utility",
+      "x": 0.38,
+      "y": 0.015,
+      "w": 0.2,
+      "h": 0.09
+    },
+    {
+      "id": "move",
+      "type": "joystick",
+      "keys": {
+        "up": "W",
+        "down": "S",
+        "left": "A",
+        "right": "D"
+      },
+      "deadzone": 0.18,
+      "directions": 8,
+      "x": 0.04,
+      "y": 0.58,
+      "w": 0.2222,
+      "h": 0.4
+    },
+    {
+      "id": "u-jump",
+      "type": "button",
+      "style": "utility",
+      "label": "Jump",
+      "binding": {
+        "keys": [
+          "SPACE"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.58,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-target",
+      "type": "button",
+      "style": "utility",
+      "label": "Target",
+      "binding": {
+        "keys": [
+          "TAB"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.58,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-autorun",
+      "type": "button",
+      "style": "utility",
+      "label": "Autorun",
+      "binding": {
+        "keys": [
+          "NUM_LOCK"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.68,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-bags",
+      "type": "button",
+      "style": "utility",
+      "label": "Bags",
+      "binding": {
+        "keys": [
+          "B"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.68,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-map",
+      "type": "button",
+      "style": "utility",
+      "label": "Map",
+      "binding": {
+        "keys": [
+          "M"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.78,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-chat",
+      "type": "button",
+      "style": "utility",
+      "label": "Chat",
+      "binding": {
+        "action": "keyboard"
+      },
+      "x": 0.475,
+      "y": 0.78,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-esc",
+      "type": "button",
+      "style": "utility",
+      "label": "Esc",
+      "binding": {
+        "keys": [
+          "ESCAPE"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.88,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-interact",
+      "type": "button",
+      "style": "utility",
+      "label": "Interact",
+      "binding": {
+        "keys": [
+          "F"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.88,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "look",
+      "type": "trackpad",
+      "label": "LOOK",
+      "symbol": "◉",
+      "dragButton": "RIGHT",
+      "tapButton": "NONE",
+      "sensitivity": 1.0,
+      "invertY": false,
+      "x": 0.66,
+      "y": 0.58,
+      "w": 0.32,
+      "h": 0.39
+    }
+  ],
+  "pages": [
+    {
+      "id": "ret",
+      "label": "I · Ret",
+      "elements": [
+        {
+          "id": "ret-a1",
+          "type": "button",
+          "style": "ability",
+          "label": "Judgement",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "1"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a2",
+          "type": "button",
+          "style": "ability",
+          "label": "Seal",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "2"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a3",
+          "type": "button",
+          "style": "ability",
+          "label": "Crusader Strike",
+          "symbol": "⚔",
+          "binding": {
+            "keys": [
+              "3"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a4",
+          "type": "button",
+          "style": "ability",
+          "label": "Exorcism",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "4"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a5",
+          "type": "button",
+          "style": "ability",
+          "label": "Hammer",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "5"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a6",
+          "type": "button",
+          "style": "ability",
+          "label": "Consecration",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "6"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a7",
+          "type": "button",
+          "style": "ability",
+          "label": "Holy Light",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "7"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a8",
+          "type": "button",
+          "style": "ability",
+          "label": "Flash of Light",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "8"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a9",
+          "type": "button",
+          "style": "ability",
+          "label": "Cleanse",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "9"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a10",
+          "type": "button",
+          "style": "ability",
+          "label": "Bubble",
+          "symbol": "◇",
+          "binding": {
+            "keys": [
+              "0"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a11",
+          "type": "button",
+          "style": "ability",
+          "label": "Freedom",
+          "symbol": "✺",
+          "binding": {
+            "keys": [
+              "MINUS"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "ret-a12",
+          "type": "button",
+          "style": "ability",
+          "label": "Trinket",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "EQUALS"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "prot",
+      "label": "II · Prot",
+      "elements": [
+        {
+          "id": "prot-a1",
+          "type": "button",
+          "style": "ability",
+          "label": "Judgement",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "1"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a2",
+          "type": "button",
+          "style": "ability",
+          "label": "Seal",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "2"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a3",
+          "type": "button",
+          "style": "ability",
+          "label": "Holy Shield",
+          "symbol": "⛨",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "3"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a4",
+          "type": "button",
+          "style": "ability",
+          "label": "Consecration",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "4"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a5",
+          "type": "button",
+          "style": "ability",
+          "label": "Taunt",
+          "symbol": "!",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "5"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a6",
+          "type": "button",
+          "style": "ability",
+          "label": "Hammer",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "6"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a7",
+          "type": "button",
+          "style": "ability",
+          "label": "Holy Light",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "7"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a8",
+          "type": "button",
+          "style": "ability",
+          "label": "Flash of Light",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "8"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a9",
+          "type": "button",
+          "style": "ability",
+          "label": "Cleanse",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "9"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a10",
+          "type": "button",
+          "style": "ability",
+          "label": "Bubble",
+          "symbol": "◇",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "0"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a11",
+          "type": "button",
+          "style": "ability",
+          "label": "Defend",
+          "symbol": "⛨",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "MINUS"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "prot-a12",
+          "type": "button",
+          "style": "ability",
+          "label": "Trinket",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "CTRL",
+              "EQUALS"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "label": "III · Utility",
+      "elements": [
+        {
+          "id": "utility-a1",
+          "type": "button",
+          "style": "ability",
+          "label": "Blessing",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "ALT",
+              "1"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a2",
+          "type": "button",
+          "style": "ability",
+          "label": "Aura",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "ALT",
+              "2"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a3",
+          "type": "button",
+          "style": "ability",
+          "label": "Heal",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "ALT",
+              "3"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a4",
+          "type": "button",
+          "style": "ability",
+          "label": "Cleanse",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "ALT",
+              "4"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a5",
+          "type": "button",
+          "style": "ability",
+          "label": "Freedom",
+          "symbol": "✺",
+          "binding": {
+            "keys": [
+              "ALT",
+              "5"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a6",
+          "type": "button",
+          "style": "ability",
+          "label": "Bubble",
+          "symbol": "◇",
+          "binding": {
+            "keys": [
+              "ALT",
+              "6"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a7",
+          "type": "button",
+          "style": "ability",
+          "label": "Mount",
+          "symbol": "➤",
+          "binding": {
+            "keys": [
+              "ALT",
+              "7"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a8",
+          "type": "button",
+          "style": "ability",
+          "label": "Food",
+          "symbol": "+",
+          "binding": {
+            "keys": [
+              "ALT",
+              "8"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a9",
+          "type": "button",
+          "style": "ability",
+          "label": "Drink",
+          "symbol": "~",
+          "binding": {
+            "keys": [
+              "ALT",
+              "9"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a10",
+          "type": "button",
+          "style": "ability",
+          "label": "Potion",
+          "symbol": "+",
+          "binding": {
+            "keys": [
+              "ALT",
+              "0"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a11",
+          "type": "button",
+          "style": "ability",
+          "label": "Trinket",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "ALT",
+              "MINUS"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-a12",
+          "type": "button",
+          "style": "ability",
+          "label": "Utility",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "ALT",
+              "EQUALS"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        }
+      ]
+    }
+  ]
+}

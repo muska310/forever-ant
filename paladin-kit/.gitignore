@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+preview.png
+my-setup/
+icons/
+.idea/
+*.iml

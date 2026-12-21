@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/paladin-fold/schema/controller-layout.v1.schema.json",
+  "title": "Paladin Fold controller layout, schema version 1",
+  "description": "Editor/IDE aid. The app's own validator (LayoutParser.java) is authoritative and also checks cross-references, key names, canvas bounds and reserved key combinations.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "pages"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "type": "string" },
+    "game": { "type": "string" },
+    "aspect": { "type": "number", "minimum": 0.5, "maximum": 4, "description": "Design canvas width / height. Element coordinates are fractions of this canvas." },
+    "theme": {
+      "oneOf": [
+        { "$ref": "#/$defs/preset" },
+        {
+          "type": "object",
+          "properties": {
+            "preset": { "$ref": "#/$defs/preset" },
+            "colors": {
+              "type": "object",
+              "propertyNames": { "enum": ["background", "abilityFill", "abilityBorder", "utilityFill", "utilityBorder", "tabFill", "tabActiveFill", "padFill", "padBorder", "knob", "pressedFill", "text", "accent"] },
+              "additionalProperties": { "$ref": "#/$defs/color" }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "haptics": { "type": "boolean" },
+        "controllerArea": {
+          "type": "object",
+          "properties": {
+            "mode": { "enum": ["auto", "fraction"] },
+            "fraction": { "type": "number", "minimum": 0.2, "maximum": 0.8 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sharedElements": { "type": "array", "items": { "$ref": "#/$defs/element" } },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["id", "elements"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string" },
+          "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_.\\-]{1,64}$" },
+    "preset": { "enum": ["classic-red-gold", "amoled-black"] },
+    "color": { "type": "string", "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$" },
+    "fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+    "key": {
+      "type": "string",
+      "description": "A-Z, 0-9, F1-F12, NUMPAD_0-NUMPAD_9, SPACE, TAB, ENTER, ESCAPE, BACKSPACE, DELETE, INSERT, HOME, END, PAGE_UP, PAGE_DOWN, UP, DOWN, LEFT, RIGHT, MINUS, EQUALS, GRAVE, LEFT_BRACKET, RIGHT_BRACKET, BACKSLASH, SEMICOLON, APOSTROPHE, COMMA, PERIOD, SLASH, NUMPAD_ADD, NUMPAD_SUBTRACT, NUMPAD_MULTIPLY, NUMPAD_DIVIDE, NUMPAD_DOT, NUM_LOCK, CAPS_LOCK, SCROLL_LOCK, SHIFT, CTRL, ALT, SHIFT_RIGHT, CTRL_RIGHT, ALT_RIGHT"
+    },
+    "mouse": { "enum": ["LEFT", "RIGHT", "MIDDLE"] },
+    "element": {
+      "type": "object",
+      "required": ["id", "type", "x", "y", "w", "h"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["button", "page_switch", "joystick", "trackpad"] },
+        "label": { "type": "string", "maxLength": 48 },
+        "symbol": { "type": "string", "description": "Placeholder glyph drawn above the label." },
+        "icon": { "type": "string", "pattern": "^[A-Za-z0-9_\\-][A-Za-z0-9_.\\-]{0,63}\\.([Pp][Nn][Gg]|[Jj][Pp][Ee]?[Gg]|[Ww][Ee][Bb][Pp])$", "description": "File name in Android/data/<package>/files/paladin/icons/ on the phone." },
+        "x": { "$ref": "#/$defs/fraction" },
+        "y": { "$ref": "#/$defs/fraction" },
+        "w": { "$ref": "#/$defs/fraction" },
+        "h": { "$ref": "#/$defs/fraction" },
+        "style": { "enum": ["ability", "utility", "tab", "pad"] },
+        "shape": { "enum": ["rounded", "rect", "circle"] },
+        "fill": { "$ref": "#/$defs/color" },
+        "border": { "$ref": "#/$defs/color" },
+        "textColor": { "$ref": "#/$defs/color" },
+        "opacity": { "type": "number", "minimum": 0.1, "maximum": 1 },
+        "binding": {
+          "type": ["object", "null"],
+          "properties": {
+            "keys": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/key" } },
+            "mouse": { "$ref": "#/$defs/mouse" },
+            "action": { "enum": ["keyboard"], "description": "Opens the on-phone chat box instead of sending keys. Cannot be combined with keys or mouse." }
+          },
+          "additionalProperties": false
+        },
+        "behavior": { "enum": ["momentary", "toggle"] },
+        "target": { "$ref": "#/$defs/id" },
+        "keys": {
+          "type": "object",
+          "required": ["up", "down", "left", "right"],
+          "properties": {
+            "up": { "$ref": "#/$defs/key" },
+            "down": { "$ref": "#/$defs/key" },
+            "left": { "$ref": "#/$defs/key" },
+            "right": { "$ref": "#/$defs/key" }
+          },
+          "additionalProperties": false
+        },
+        "deadzone": { "type": "number", "minimum": 0, "maximum": 0.9 },
+        "directions": { "enum": [4, 8] },
+        "dragButton": { "enum": ["LEFT", "RIGHT", "MIDDLE", "NONE"] },
+        "tapButton": { "enum": ["LEFT", "RIGHT", "MIDDLE", "NONE"] },
+        "sensitivity": { "type": "number", "minimum": 0.1, "maximum": 10 },
+        "invertY": { "type": "boolean" },
+        "pinchZoom": { "type": "boolean", "description": "Trackpad: two-finger pinch sends the mouse wheel (default true)." },
+        "reversePinch": { "type": "boolean", "description": "Trackpad: swap pinch direction (default false: spread = wheel up = zoom in)." }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "page_switch" } } }, "then": { "required": ["target"] } },
+        { "if": { "properties": { "type": { "const": "joystick" } } }, "then": { "required": ["keys"] } }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
