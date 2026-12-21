@@ -54,6 +54,14 @@ Use `WoW` for retail, `WoWC` for Classic or `WoWF` for the Forever version (capi
 Battle.net must be signed in. In Forever Ant, long-press the app and choose
 **Create shortcut** to get a home-screen button.
 
+## Pick your class
+
+Open the editor (hold ✎), tap **Layouts → Start from a class template** and pick your class:
+Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock or Druid. Each starter has a
+**Rotation** page (keys 1-0, -, =) and a **Utility** page (Shift+1 to Shift+=), labelled with that
+class's usual spells. Tap **Save** to use it. **Layouts → Save a copy** keeps several setups
+(one per character or spec) that you can switch between later.
+
 ## Your keybinds
 
 The starter layout sends ordinary keys (1-9, 0, -, Ctrl+1 and so on). Either bind those in WoW, or

@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 1,
+  "id": "template.priest",
+  "name": "Priest starter",
+  "game": "World of Warcraft",
+  "aspect": 1.8,
+  "theme": "classic-red-gold",
+  "settings": {
+    "haptics": true,
+    "controllerArea": {
+      "mode": "auto",
+      "fraction": 0.5
+    }
+  },
+  "sharedElements": [
+    {
+      "id": "tab-rotation",
+      "type": "page_switch",
+      "label": "I · Rotation",
+      "target": "rotation",
+      "x": 0.02,
+      "y": 0.015,
+      "w": 0.22,
+      "h": 0.09
+    },
+    {
+      "id": "tab-utility",
+      "type": "page_switch",
+      "label": "II · Utility",
+      "target": "utility",
+      "x": 0.25,
+      "y": 0.015,
+      "w": 0.22,
+      "h": 0.09
+    },
+    {
+      "id": "move",
+      "type": "joystick",
+      "keys": {
+        "up": "W",
+        "down": "S",
+        "left": "A",
+        "right": "D"
+      },
+      "deadzone": 0.18,
+      "directions": 8,
+      "x": 0.04,
+      "y": 0.58,
+      "w": 0.2222,
+      "h": 0.4
+    },
+    {
+      "id": "u-jump",
+      "type": "button",
+      "style": "utility",
+      "label": "Jump",
+      "binding": {
+        "keys": [
+          "SPACE"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.58,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-target",
+      "type": "button",
+      "style": "utility",
+      "label": "Target",
+      "binding": {
+        "keys": [
+          "TAB"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.58,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-autorun",
+      "type": "button",
+      "style": "utility",
+      "label": "Autorun",
+      "binding": {
+        "keys": [
+          "NUM_LOCK"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.68,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-bags",
+      "type": "button",
+      "style": "utility",
+      "label": "Bags",
+      "binding": {
+        "keys": [
+          "B"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.68,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-map",
+      "type": "button",
+      "style": "utility",
+      "label": "Map",
+      "binding": {
+        "keys": [
+          "M"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.78,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-chat",
+      "type": "button",
+      "style": "utility",
+      "label": "Chat",
+      "binding": {
+        "action": "keyboard"
+      },
+      "x": 0.475,
+      "y": 0.78,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-esc",
+      "type": "button",
+      "style": "utility",
+      "label": "Esc",
+      "binding": {
+        "keys": [
+          "ESCAPE"
+        ]
+      },
+      "x": 0.31,
+      "y": 0.88,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "u-interact",
+      "type": "button",
+      "style": "utility",
+      "label": "Interact",
+      "binding": {
+        "keys": [
+          "F"
+        ]
+      },
+      "x": 0.475,
+      "y": 0.88,
+      "w": 0.155,
+      "h": 0.09
+    },
+    {
+      "id": "look",
+      "type": "trackpad",
+      "label": "LOOK",
+      "symbol": "◉",
+      "dragButton": "RIGHT",
+      "tapButton": "NONE",
+      "sensitivity": 1.0,
+      "invertY": false,
+      "x": 0.66,
+      "y": 0.58,
+      "w": 0.32,
+      "h": 0.39
+    }
+  ],
+  "pages": [
+    {
+      "id": "rotation",
+      "label": "I · Rotation",
+      "elements": [
+        {
+          "id": "rotation-1",
+          "type": "button",
+          "style": "ability",
+          "label": "Smite",
+          "symbol": "⚔",
+          "binding": {
+            "keys": [
+              "1"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-2",
+          "type": "button",
+          "style": "ability",
+          "label": "Mind Blast",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "2"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-3",
+          "type": "button",
+          "style": "ability",
+          "label": "SW: Pain",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "3"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-4",
+          "type": "button",
+          "style": "ability",
+          "label": "Mind Flay",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "4"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-5",
+          "type": "button",
+          "style": "ability",
+          "label": "Holy Fire",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "5"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-6",
+          "type": "button",
+          "style": "ability",
+          "label": "Flash Heal",
+          "symbol": "✺",
+          "binding": {
+            "keys": [
+              "6"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-7",
+          "type": "button",
+          "style": "ability",
+          "label": "Heal",
+          "symbol": "⚔",
+          "binding": {
+            "keys": [
+              "7"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-8",
+          "type": "button",
+          "style": "ability",
+          "label": "Renew",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "8"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-9",
+          "type": "button",
+          "style": "ability",
+          "label": "PW: Shield",
+          "symbol": "✧",
+          "binding": {
+            "keys": [
+              "9"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-10",
+          "type": "button",
+          "style": "ability",
+          "label": "Prayer of Healing",
+          "symbol": "◆",
+          "binding": {
+            "keys": [
+              "0"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-11",
+          "type": "button",
+          "style": "ability",
+          "label": "Dispel Magic",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "MINUS"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "rotation-12",
+          "type": "button",
+          "style": "ability",
+          "label": "Psychic Scream",
+          "symbol": "✺",
+          "binding": {
+            "keys": [
+              "EQUALS"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        }
+      ]
+    },
+    {
+      "id": "utility",
+      "label": "II · Utility",
+      "elements": [
+        {
+          "id": "utility-1",
+          "type": "button",
+          "style": "ability",
+          "label": "PW: Fortitude",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "1"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-2",
+          "type": "button",
+          "style": "ability",
+          "label": "Inner Fire",
+          "symbol": "⛨",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "2"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-3",
+          "type": "button",
+          "style": "ability",
+          "label": "Shadow Prot.",
+          "symbol": "➤",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "3"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-4",
+          "type": "button",
+          "style": "ability",
+          "label": "Cure Disease",
+          "symbol": "◇",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "4"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-5",
+          "type": "button",
+          "style": "ability",
+          "label": "Fade",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "5"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-6",
+          "type": "button",
+          "style": "ability",
+          "label": "Resurrection",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "6"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.13,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-7",
+          "type": "button",
+          "style": "ability",
+          "label": "Shadowform",
+          "symbol": "✚",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "7"
+            ]
+          },
+          "x": 0.02,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-8",
+          "type": "button",
+          "style": "ability",
+          "label": "Mind Control",
+          "symbol": "⛨",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "8"
+            ]
+          },
+          "x": 0.1844,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-9",
+          "type": "button",
+          "style": "ability",
+          "label": "Shoot (Wand)",
+          "symbol": "➤",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "9"
+            ]
+          },
+          "x": 0.3488,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-10",
+          "type": "button",
+          "style": "ability",
+          "label": "Abolish Disease",
+          "symbol": "◇",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "0"
+            ]
+          },
+          "x": 0.5132,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-11",
+          "type": "button",
+          "style": "ability",
+          "label": "Divine Spirit",
+          "symbol": "✦",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "MINUS"
+            ]
+          },
+          "x": 0.6776,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        },
+        {
+          "id": "utility-12",
+          "type": "button",
+          "style": "ability",
+          "label": "Inner Focus",
+          "symbol": "☀",
+          "binding": {
+            "keys": [
+              "SHIFT",
+              "EQUALS"
+            ]
+          },
+          "x": 0.842,
+          "y": 0.35,
+          "w": 0.152,
+          "h": 0.2
+        }
+      ]
+    }
+  ]
+}

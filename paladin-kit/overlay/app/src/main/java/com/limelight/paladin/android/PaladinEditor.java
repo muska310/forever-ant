@@ -301,6 +301,7 @@ final class PaladinEditor implements PaladinControllerView.EditHooks {
         int pad = dp(4);
         row.setPadding(pad, pad, pad, pad);
 
+        button(row, "Layouts", v -> layoutsMenu());
         pageBtn = button(row, "Page", v -> nextPage());
         editBtn = button(row, "Edit", v -> editSelected());
         button(row, "Add", v -> add());
@@ -394,6 +395,112 @@ final class PaladinEditor implements PaladinControllerView.EditHooks {
         Toast.makeText(activity, "Layout saved", Toast.LENGTH_SHORT).show();
         dismiss();
         callback.onEditorClosed(true);
+    }
+
+    // ---- layouts: saved copies and class templates ------------------------------------------
+
+    private void layoutsMenu() {
+        String[] items = {"Start from a class template", "Open a saved copy", "Save a copy of this layout", "Delete a saved copy"};
+        new AlertDialog.Builder(activity)
+                .setTitle("Layouts")
+                .setItems(items, (d, which) -> {
+                    switch (which) {
+                        case 0: pickAndLoad(LayoutStore.templates(activity), true); break;
+                        case 1: pickAndLoad(LayoutStore.library(activity), false); break;
+                        case 2: saveCopy(); break;
+                        default: deleteCopy(); break;
+                    }
+                })
+                .setNegativeButton("Close", null)
+                .show();
+    }
+
+    private static String[] names(List<LayoutStore.Entry> entries) {
+        String[] out = new String[entries.size()];
+        for (int i = 0; i < out.length; i++) out[i] = entries.get(i).name;
+        return out;
+    }
+
+    /** Loads a template or saved copy into the editor. Nothing changes on disk until Save. */
+    private void pickAndLoad(final List<LayoutStore.Entry> entries, final boolean template) {
+        if (entries.isEmpty()) {
+            Toast.makeText(activity, template ? "No templates in this build" : "No saved copies yet. Use \"Save a copy\" first.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        new AlertDialog.Builder(activity)
+                .setTitle(template ? "Class templates" : "Saved copies")
+                .setItems(names(entries), (d, which) -> {
+                    LayoutStore.Entry e = entries.get(which);
+                    try {
+                        Object tree = template ? LayoutStore.templateTree(activity, e.file) : LayoutStore.libraryTree(activity, e.file);
+                        new LayoutDocument(tree).parse(); // refuse a broken file before touching the editor
+                        doc.replaceWith(tree);
+                    } catch (Exception ex) {
+                        Toast.makeText(activity, "Cannot open " + e.name + ": " + ex.getMessage(), Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    selected = null;
+                    page = null;
+                    changed();
+                    Toast.makeText(activity, "Loaded " + e.name + ". Save to use it, or Undo to go back.", Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton("Back", null)
+                .show();
+    }
+
+    @SuppressWarnings("unchecked")
+    private void saveCopy() {
+        try {
+            doc.parse();
+        } catch (LayoutException e) {
+            Toast.makeText(activity, "Cannot save: " + (e.problems.isEmpty() ? e.getMessage() : e.problems.get(0)), Toast.LENGTH_LONG).show();
+            return;
+        }
+        LinearLayout form = new LinearLayout(activity);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(dp(16), dp(8), dp(16), 0);
+        Object current = doc.tree().get("name");
+        final EditText name = textField(form, "Name for the copy", current instanceof String ? (String) current : "My layout");
+        new AlertDialog.Builder(activity)
+                .setTitle("Save a copy")
+                .setView(form)
+                .setPositiveButton("Save copy", (d, w) -> {
+                    String n = name.getText().toString().trim();
+                    if (n.isEmpty()) n = "My layout";
+                    java.util.Map<String, Object> copy = (java.util.Map<String, Object>) LayoutDocument.copy(doc.tree());
+                    copy.put("name", n);
+                    try {
+                        LayoutStore.saveCopy(activity, n, JsonWriter.write(copy));
+                        Toast.makeText(activity, "Saved a copy: " + n, Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        Toast.makeText(activity, "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void deleteCopy() {
+        final List<LayoutStore.Entry> entries = LayoutStore.library(activity);
+        if (entries.isEmpty()) {
+            Toast.makeText(activity, "No saved copies", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        new AlertDialog.Builder(activity)
+                .setTitle("Delete which copy?")
+                .setItems(names(entries), (d, which) -> {
+                    final LayoutStore.Entry e = entries.get(which);
+                    new AlertDialog.Builder(activity)
+                            .setTitle("Delete " + e.name + "?")
+                            .setMessage("This removes the saved copy. The layout you are using is not affected.")
+                            .setPositiveButton("Delete", (d2, w2) -> Toast.makeText(activity,
+                                    LayoutStore.deleteCopy(activity, e.file) ? "Deleted " + e.name : "Could not delete " + e.name,
+                                    Toast.LENGTH_SHORT).show())
+                            .setNegativeButton("Keep", null)
+                            .show();
+                })
+                .setNegativeButton("Back", null)
+                .show();
     }
 
     private void cancel() {

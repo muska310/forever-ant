@@ -26,6 +26,8 @@ KIT = Path(__file__).resolve().parent.parent
 OVERLAY = KIT / "overlay"
 LAYOUT_SRC = KIT / "layouts" / "paladin.layout.json"
 ASSET_REL = Path("app/src/main/assets/paladin/default.layout.json")
+CLASS_DIR = KIT / "layouts" / "classes"
+TEMPLATES_REL = Path("app/src/main/assets/paladin/templates")
 GAME_REL = Path("app/src/main/java/com/limelight/Game.java")
 MENU_REL = Path("app/src/main/java/com/limelight/GameMenu.java")
 MARK = "PaladinFold"
@@ -206,6 +208,8 @@ def overlay_files() -> list[tuple[Path, Path]]:
         if src.is_file():
             pairs.append((src, src.relative_to(OVERLAY)))
     pairs.append((LAYOUT_SRC, ASSET_REL))
+    for src in sorted(CLASS_DIR.glob("*.layout.json")):
+        pairs.append((src, TEMPLATES_REL / src.name))
     return pairs
 
 

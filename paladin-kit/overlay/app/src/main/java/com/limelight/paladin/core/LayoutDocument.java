@@ -49,6 +49,14 @@ public final class LayoutDocument {
 
     public boolean canUndo() { return !undo.isEmpty(); }
 
+    /** Swaps in a whole different layout (a template or a saved copy). Undo brings the old one back. */
+    @SuppressWarnings("unchecked")
+    public void replaceWith(Object tree) {
+        if (!(tree instanceof Map)) throw new IllegalArgumentException("layout must be a JSON object");
+        checkpoint();
+        root = (Map<String, Object>) copy(tree);
+    }
+
     public boolean undo() {
         if (undo.isEmpty()) return false;
         root = undo.remove(undo.size() - 1);

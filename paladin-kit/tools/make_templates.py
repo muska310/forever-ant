@@ -28,9 +28,9 @@ for i, (pid, label, *_ ) in enumerate(pages_spec):
                    "x": [0.02, 0.20, 0.38][i], "y": 0.015, "w": [0.17, 0.17, 0.20][i], "h": 0.09})
 shared.append({"id": "move", "type": "joystick", "keys": {"up":"W","down":"S","left":"A","right":"D"},
                "deadzone": 0.18, "directions": 8, "x": 0.04, "y": 0.58, "w": r(0.40/1.8), "h": 0.40})
-util = [("Jump","SPACE"),("Target","TAB"),("Autorun","NUM_LOCK"),("Bags","B"),("Map","M"),("Chat","ENTER"),("Esc","ESCAPE"),("Interact","F")]
+util = [("Jump","SPACE"),("Target","TAB"),("Autorun","NUM_LOCK"),("Bags","B"),("Map","M"),("Chat",None),("Esc","ESCAPE"),("Interact","F")]
 for i,(lab,k) in enumerate(util):
-    shared.append({"id": "u-"+lab.lower(), "type": "button", "style": "utility", "label": lab, "binding": {"keys": [k]},
+    shared.append({"id": "u-"+lab.lower(), "type": "button", "style": "utility", "label": lab, "binding": {"keys": [k]} if k else {"action": "keyboard"},
                    "x": [0.31, 0.475][i % 2], "y": [0.58, 0.68, 0.78, 0.88][i // 2], "w": 0.155, "h": 0.09})
 shared.append({"id": "look", "type": "trackpad", "label": "LOOK", "symbol": "◉", "dragButton": "RIGHT", "tapButton": "NONE",
                "sensitivity": 1.0, "invertY": False, "x": 0.66, "y": 0.58, "w": 0.32, "h": 0.39})

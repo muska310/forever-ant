@@ -96,6 +96,103 @@ public final class LayoutStore {
 
     private static final int KEEP_BACKUPS = 10;
 
+    // ---- layout library (saved copies) and bundled class templates -------------------------
+
+    static final String TEMPLATE_DIR = "paladin/templates";
+    static final String LIBRARY_DIR = "layouts";
+
+    /** A layout file and the name shown for it. */
+    public static final class Entry {
+        public final String file, name;
+        Entry(String file, String name) { this.file = file; this.name = name; }
+    }
+
+    /** Class starter layouts shipped in the app, sorted by name. */
+    public static java.util.List<Entry> templates(Context ctx) {
+        java.util.List<Entry> out = new java.util.ArrayList<>();
+        try {
+            String[] files = ctx.getAssets().list(TEMPLATE_DIR);
+            if (files != null) for (String f : files) {
+                if (!f.endsWith(".layout.json")) continue;
+                try {
+                    out.add(new Entry(f, nameOf(JsonTree.parse(stripBom(readAll(ctx.getAssets().open(TEMPLATE_DIR + "/" + f)))), f)));
+                } catch (Exception e) {
+                    Log.w(TAG, "Bad template " + f, e);
+                }
+            }
+        } catch (IOException e) {
+            Log.w(TAG, "Cannot list templates", e);
+        }
+        java.util.Collections.sort(out, (a, b) -> a.name.compareToIgnoreCase(b.name));
+        return out;
+    }
+
+    public static Object templateTree(Context ctx, String file) throws IOException, JSONException {
+        return JsonTree.parse(stripBom(readAll(ctx.getAssets().open(TEMPLATE_DIR + "/" + file))));
+    }
+
+    private static File libraryDir(Context ctx) {
+        File user = userFile(ctx);
+        return user == null ? null : new File(user.getParentFile(), LIBRARY_DIR);
+    }
+
+    /** Layouts the user saved with "Save a copy", sorted by name. */
+    public static java.util.List<Entry> library(Context ctx) {
+        java.util.List<Entry> out = new java.util.ArrayList<>();
+        File dir = libraryDir(ctx);
+        File[] files = dir == null ? null : dir.listFiles((d, n) -> n.endsWith(".layout.json"));
+        if (files != null) for (File f : files) {
+            try {
+                out.add(new Entry(f.getName(), nameOf(JsonTree.parse(stripBom(readAll(new FileInputStream(f)))), f.getName())));
+            } catch (Exception e) {
+                Log.w(TAG, "Bad saved layout " + f, e);
+            }
+        }
+        java.util.Collections.sort(out, (a, b) -> a.name.compareToIgnoreCase(b.name));
+        return out;
+    }
+
+    public static Object libraryTree(Context ctx, String file) throws IOException, JSONException {
+        File dir = libraryDir(ctx);
+        if (dir == null) throw new IOException("external storage is not available");
+        return JsonTree.parse(stripBom(readAll(new FileInputStream(new File(dir, safeFile(file))))));
+    }
+
+    /** Saves a named copy into paladin/layouts/ (replacing a copy with the same name). */
+    public static File saveCopy(Context ctx, String name, String json) throws IOException {
+        File dir = libraryDir(ctx);
+        if (dir == null) throw new IOException("external storage is not available");
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("cannot create " + dir);
+        String slug = name.toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9]+", "-").replaceAll("^-+|-+$", "");
+        if (slug.isEmpty()) slug = "layout";
+        if (slug.length() > 40) slug = slug.substring(0, 40);
+        File f = new File(dir, slug + ".layout.json");
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(f)) {
+            out.write(json.getBytes(StandardCharsets.UTF_8));
+            out.getFD().sync();
+        }
+        Log.i(TAG, "Saved layout copy " + f);
+        return f;
+    }
+
+    public static boolean deleteCopy(Context ctx, String file) {
+        File dir = libraryDir(ctx);
+        return dir != null && new File(dir, safeFile(file)).delete();
+    }
+
+    /** File names come from our own listing, but never let one climb out of the folder. */
+    private static String safeFile(String file) {
+        return new File(file).getName();
+    }
+
+    private static String nameOf(Object tree, String fallback) {
+        if (tree instanceof java.util.Map) {
+            Object n = ((java.util.Map<?, ?>) tree).get("name");
+            if (n instanceof String && !((String) n).trim().isEmpty()) return ((String) n).trim();
+        }
+        return fallback.replace(".layout.json", "");
+    }
+
     /**
      * Writes the layout atomically (temp file, then rename) after copying the previous file to
      * paladin/backups/. Keeps the newest KEEP_BACKUPS backups. Returns the saved file.

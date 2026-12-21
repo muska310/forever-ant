@@ -26,6 +26,8 @@ public final class CoreTests {
         layoutsDir = args[0];
         run("template paladin parses", CoreTests::templatePaladin);
         run("template blank parses", CoreTests::templateBlank);
+        run("every class template parses", CoreTests::classTemplates);
+        run("switching layouts can be undone", CoreTests::replaceLayout);
         run("modifiers ordered first", CoreTests::modifierOrder);
         run("rejects wrong schemaVersion", CoreTests::badVersion);
         run("collects all problems", CoreTests::manyProblems);
@@ -215,6 +217,29 @@ public final class CoreTests {
         e3.pointerDown(1, 400, 250, 0); e3.pointerDown(2, 500, 250, 0); e3.pointerMove(2, 600, 250);
         eq(0, wheel[0], "disabled");
         e3.releaseAll();
+    }
+
+    static void classTemplates() throws Exception {
+        java.io.File[] files = Paths.get(layoutsDir, "classes").toFile().listFiles((d, n) -> n.endsWith(".layout.json"));
+        check(files != null && files.length >= 9, "nine class templates");
+        for (java.io.File f : files) {
+            Layout l = LayoutParser.parse(TestJson.parse(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8)));
+            eq(2, l.pages.size(), f.getName() + " pages");
+            for (Layout.Page p : l.pages) {
+                eq(12, p.elements.size(), f.getName() + " buttons on " + p.id);
+                for (Layout.Element e : p.elements) check(e.hasBinding() && !e.label.isEmpty(), f.getName() + " " + e.id);
+            }
+        }
+    }
+
+    static void replaceLayout() throws Exception {
+        LayoutDocument d = new LayoutDocument(TestJson.parse(mini("")));
+        Object other = read("classes/mage.layout.json");
+        d.replaceWith(other);
+        eq("Mage starter", d.tree().get("name"), "replaced");
+        check(d.parse().page("utility") != null, "mage pages");
+        check(d.undo(), "undo available");
+        check(d.parse().page("a") != null, "original back");
     }
 
     static void chatAction() throws Exception {
