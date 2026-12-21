@@ -7,7 +7,8 @@ and it works on other phones too.
 Forever Ant is [Artemis](https://github.com/ClassicOldSong/moonlight-android) (a Moonlight
 streaming app) plus an added controller. The streaming itself is unchanged.
 
-![Controller preview](paladin-kit/docs/img/preview-ret.png)
+![Controller preview]
+<img width="1680" height="901" alt="image" src="https://github.com/user-attachments/assets/2945d919-637c-4ec4-8572-9837f51b47f4" />
 
 ## What you get
 
